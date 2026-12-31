@@ -1,7 +1,6 @@
 """碧蓝航线 bot 入口：注册适配器并启动。
 
-默认注册 OneBot V11；其余适配器按需安装对应 nonebot-adapter-<x> 包，并在 .env 用
-ADAPTERS 列出（逗号分隔协议名）即可启用。未安装/不可用的适配器仅告警跳过。
+仅注册正式支持的 OneBot V11；ADAPTERS 可指定 onebot.v11。未安装或未知适配器仅告警跳过。
 """
 
 import os
@@ -14,21 +13,6 @@ from nonebot.drivers import Driver
 # 协议名 -> 适配器模块路径（模块在 nonebot.adapters.<name> 下，均导出 Adapter 类）
 _ADAPTER_MODULES: dict[str, str] = {
     "onebot.v11": "nonebot.adapters.onebot.v11",
-    "onebot.v12": "nonebot.adapters.onebot.v12",
-    "qq": "nonebot.adapters.qq",
-    "satori": "nonebot.adapters.satori",
-    "red": "nonebot.adapters.red",
-    "telegram": "nonebot.adapters.telegram",
-    "discord": "nonebot.adapters.discord",
-    "kaiheila": "nonebot.adapters.kaiheila",
-    "feishu": "nonebot.adapters.feishu",
-    "ding": "nonebot.adapters.ding",
-    "dodo": "nonebot.adapters.dodo",
-    "minecraft": "nonebot.adapters.minecraft",
-    "console": "nonebot.adapters.console",
-    "matrix": "nonebot.adapters.matrix",
-    "villa": "nonebot.adapters.villa",
-    "milky": "nonebot.adapters.milky",
 }
 
 
